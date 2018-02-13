@@ -1,0 +1,3 @@
+- Install [SKSE](http://skse.silverlock.org/)
+- Install [JContainers](http://github.com/SilverIce/JContainers/releases/latest)
+- [Optional] Install Sublime Text as described in [Creation Kit Wiki](http://www.creationkit.com/Sublime_Text_Setup). You'll got syntax highlighting and autocompletion

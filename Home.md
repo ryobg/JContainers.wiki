@@ -24,5 +24,3 @@ It features:
 If you are newcomer then better start with [[Getting Started]] page. Note, that the purpose of this
 wiki is not to list the functionality (see script files for this kind of info.), but to cover,
 explain how to use the main parts of the functionality.
-
-Otherwise feel free to visit any page on the right sidebar.

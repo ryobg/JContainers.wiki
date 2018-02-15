@@ -1,6 +1,6 @@
 ## Setting up
 
-- Install [SKSE](http://skse.silverlock.org/)
+- Install [SKSE64](http://skse.silverlock.org/)
 - Install [JContainers](http://github.com/SilverIce/JContainers/releases/latest)
 
 ## Motivating Example

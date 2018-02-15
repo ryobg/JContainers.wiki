@@ -17,8 +17,7 @@ JArray        | array, []
 JMap          | object, {}
 JFormMap      | object, `{"__metaInfo": {"typeName": "JFormMap" } }`
 JIntMap       | object, `{"__metaInfo": {"typeName": "JIntMap" } }`
-Form          | string, `"__formData\|PluginName.esp\|formId"` or `"__formData\|\|formId"` in case
-of dynamic, `0xff*` forms. `formId` is a hex number prefixed with `0x` or a decimal number.
+Form          | string, `"__formData\|PluginName.esp\|formId"` or `"__formData\|\|formId"` in case of dynamic, `0xff*` forms. `formId` is a hex number prefixed with `0x` or a decimal number.
 Integer       | number
 Real          | number
 String        | string

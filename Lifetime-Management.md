@@ -1,50 +1,58 @@
 ## Intro
 
-Lifetime management functionality allows you change the way JC manages an object lifetime. By
+The Lifetime management functionality allows you change the way JC manages an object lifetime. By
 default, for the purposes of cleaning garbage (and to prevent a save file pollution), an object
 which is not referenced directly or indirectly by `JDB` or `JFormDB` gets destroyed after around 10
 seconds.
 
-It is not an obligation to use this functionality and you may not need it at all.
+It is not an obligation to use this functionality and you may not need it at all, but consider the
+following:
 
-#### Use-cases. Why you _may_ need to use and understand lifetime management functionality
+### Use-cases. Why you _may_ need to use and understand lifetime management functionality
 
-- A function execution takes too much time. Thus an object created in the beginning of the function
-  execution have high chance of being destroyed before the function execution completes:
- ```lua
- int function myFunc(Actor[] actors)
-    int o = JArray.object()
-    int i = actors.Length
-    while i > 0
-      i -= 1
-      -- some long-running operation
-      Utility.Wait(4.0)
-      JArray.addForm(o, actors[i])
-    endwhile
-    return o
- endfunction
- ```
+#### A function execution takes too much time. 
 
- Use of retain-release techniques (or pools) helps to avoid such issues.
+Thus an object created in the beginning of the function execution have a high chance of being
+destroyed before the execution completes:
 
-- A function gets called very often and it creates plenty of unused objects. Due to 10 seconds
-  lifetime guarantee applied to newly created objects, the objects created by that function are
-  forced to persist for that period of time. Thus it is desirable to help JC and tell it that the
-  objects are not needed any more (with the `JValue.zeroLifetime` function):
- ```lua
- int function getKeyIndex(int map, string key) global
-    -- initially `keysArray` array lifetime set to 10 sec 
-    int keysArray = JMap.allKeys(map)
-    int index = JArray.findStr(keysArray, key)
-    -- reduces `keysArray` lifetime to minimum
-    JValue.zeroLifetime(keysArray)
-    return index
- endfunction
- ```
+```lua
+int function myFunc(Actor[] actors)
+   int o = JArray.object()
+   int i = actors.Length
+   while i > 0
+     i -= 1
+     -- Some long-running operation. Note that it multiplies by the number of actors even it 
+     Utility.Wait(4.0)
+     JArray.addForm(o, actors[i])
+   endwhile
+   -- o, where are thou? o? o!
+   return o
+endfunction
+```
+Use of retain and release techniques (or pools) helps to avoid such issues.
 
-- Either you intentionally do not want anyone to access your information, or you are avoiding use of
-  `JDB` and `JFormDB` (though this is still slightly absurd as other mod authors will still be able
-  to access the forms via the `Game.GetForm` function).
+#### A function gets called very often and it creates plenty of unused objects. 
+
+Due to 10 seconds lifetime guarantee applied to newly created objects, the objects created by that
+function are forced to persist for that period of time. Thus it is desirable to help JC and tell it
+that the objects are not needed any more (with the `JValue.zeroLifetime` function):
+
+```lua
+int function getKeyIndex(int map, string key) global
+   -- initially `keysArray` array lifetime set to 10 sec 
+   int keysArray = JMap.allKeys(map)
+   int index = JArray.findStr(keysArray, key)
+   -- reduces `keysArray` lifetime to minimum
+   JValue.zeroLifetime(keysArray)
+   return index
+endfunction
+```
+
+#### Yo do not want anyone to access your information
+
+Either you intentionally do not want anyone to access your information, or you are avoiding use of
+`JDB` and `JFormDB` (though this is still slightly absurd as other mod authors will still be able to
+access the forms via the `Game.GetForm` function).
 
 ## The Main part 
 
@@ -77,13 +85,14 @@ counter increases by 1. When the object gets removed from a container or release
 JC temporarily (for around 10 seconds) prolongs the lifetime, i.e. owns an object preventing the
 object destruction, in the following cases:
 
-- When a newly created object gets returned to Papyrus. For instance the object created with
+- When a newly created object gets returned to Papyrus. For instance objects created with the
   `object`, `objectWith*`, `all/Keys/Values` or `readFromFile` functions.
 - An object *A* has no owners except another object *B*. When *B* gets destroyed, *A* gets released
-  and its reference count reaches zero, then JC will prolong *A*'s lifetime.
+  and as its reference count reaches zero - JC will prolong *A*'s lifetime.
 
-JC stops temporarily own an object if the user invokes `JValue.release` or `JValue.releaseAndRetain`
-on that object - in this way a user explicitly tells that the object is not needed anymore.
+JC stops to temporarily own an object if the user invokes `JValue.release` or
+`JValue.releaseAndRetain` on that object - in this way the user explicitly tells that this object is
+not needed anymore.
 
 > **Important**
 >

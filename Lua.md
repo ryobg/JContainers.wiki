@@ -1,15 +1,16 @@
 ## Overview
 
-Since version 3.0 of JContainers it embeds support for [Lua](https://www.lua.org).
-Benefits of using Lua:
+Since version 3.0 of JContainers there is embedded support for [Lua](https://www.lua.org).
+Benefits of using it:
 
-- Any standard Lua library functionality available (bitwise operations, math, string manipulation,
-  operating system facilities and etc)
+- Any standard Lua library functionality is available (bitwise operations, math, string
+  manipulation, operating system facilities and etc)
 - seek, sort (in beta) `JArray` with user specified predicate
 - move some cumbersome Papyrus code into more compact Lua (see the `frostfall.uuid ()` function
   example below)
  
 > **Important**
+>
 > Lua feature status is highly experimental. Its API may change when more functionality is added.
 
 You can invoke any Lua expression with one of the `JValue.evalLuaFlt/Int/Str/Form/Obj` functions:

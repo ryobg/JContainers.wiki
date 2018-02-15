@@ -14,9 +14,9 @@ later read them back restoring their actual values.
 A high-level part of a script looks like:
 ```lua
 function changeRace(objectreference plr, Race rc)
-  backupSkills(plr)
-  plr.SetRace(rc)
-  restoreSkills(plr)
+    backupSkills(plr)
+    plr.SetRace(rc)
+    restoreSkills(plr)
 endfunction
 ```
 
@@ -98,9 +98,9 @@ simply pass `JMap` instance containing `{skill: number}` pairs into the `restore
 
 ```lua
 function changeRace(objectreference plr, Race rc)
-  int jskills = getSkills(plr)
-  plr.SetRace(rc)
-  restoreSkills(plr, jskills)
+    int jskills = getSkills(plr)
+    plr.SetRace(rc)
+    restoreSkills(plr, jskills)
 endfunction
 
 int function getSkills(objectreference plr)

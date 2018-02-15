@@ -1,11 +1,11 @@
-# Path resolving
+## Overview
 
 This feature simplifies an access to values of nested objects via group of `solve*` and
 `solve*Setter` functions. Each function has an argument (path specifier), telling the function how
 to walk to, or search for, a given value. Path is a set of joined elements: *element1, element2, ...
 elementN* and each element is one of: 
-- `[Index]`, 
-- `[formId]`, 
+- `[Index]` 
+- `[formId]` 
 - `[__formData|Plugin|formId]` in case element accesses `JArray`, `JFormMap` or `JIntMap` 
 - `.stringKey` in case element accesses `JMap`.
 

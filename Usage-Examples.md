@@ -1,6 +1,7 @@
-### Simple example
+## Simple example
 
-Suppose you want to store some actor related information (let it be player’s followers and their mood):
+Suppose you want to store some actor related information (let it be the Player followers and their
+mood):
 
 ```lua
 function storeFolloverMood(form follower, float mood)
@@ -20,10 +21,11 @@ function modUninstallMethod()
     JDB.setObj("followers", 0)
 endfunction
 ```
-### Config reading
+## Config reading
 
-You wish to have all your mod config values to be stored somewhere (for ex. in `"Data/preset.txt"` file) so you could easy adjust them all by editing the file. Or you do not wish to hardcode all these values. JSON formatted file contains following information:
-
+You wish to have all your mod config values to be stored somewhere (for ex. in `"Data/preset.txt"`
+file) so you could easy adjust them all by editing the file. Or you do not wish to hardcode all
+these values. A JSON formatted file contains following information:
 ```json
 {
     "classicPreset" : {
@@ -42,8 +44,9 @@ You wish to have all your mod config values to be stored somewhere (for ex. in `
     }
 }
 ```
-It contains root map containing two maps - two standard presets your mod provides - classicPreset & winterHorkerPreset. Config file reading may look like:
 
+It contains root map containing two maps - two standard presets your mod provides - *classicPreset*
+and *winterHorkerPreset*. That config file reading may look like:
 ```lua
 -- let it be .classicPreset or .winterHorkerPreset string
 string currentPreset
@@ -70,12 +73,14 @@ string function lightingType()
 endfunction
 ```
 
-### Facial expressions
+## Facial expressions
 
-This is a script that smoothly changes PC's expression from a one to another. It's simple script, so there are two states only, a value `scale` describes emotional state, 0.0 is the first emotional state, 1.0 is the second. Anything in between is mix of both.
+This is a script that smoothly changes Players expression from a one to another. It is simple
+script, so there are two states only, a `scale` describes the emotional state, where 0.0 is the
+first emotional state, 1.0 is the second. Anything in between is mix of both states.
 
-It's achieved by modifying model's bone scales. We need configuration data to be imported from a file `Data/emotionInterpolation.txt`. The file contents:
-
+It's achieved by modifying model's bone scales. We need configuration data to be imported from a
+file `Data/emotionInterpolation.txt`:
 ```json
 [
     ["hkPhoneme:f:DialogueFear", 0, -0.33],
@@ -85,10 +90,9 @@ It's achieved by modifying model's bone scales. We need configuration data to be
 ]
 ```
 
-What you see here is one array that contains 4 sub-arrays and each sub-array contains model bone name, minimum and maximum scale. Then a script would look like:
-
+What you see here is one array that contains 4 sub-arrays and each sub-array contains model bone
+name, minimum and maximum scale. Then a script may look like:
 ```lua
-
 -- retrieve scale info
 int getScaleInfo()
   int info = JDB.solveObj(".emotionInterpolation")
@@ -124,11 +128,12 @@ function modUninstallMethod()
 endfunction
 ```
 
-### Followers example
+## Followers example
 
-The same as first example, but now you need to store one more value - anger and list of victims (both are per-actor data). Also you have decided to not associate followers with JDB database.
+Similar to the first example, but now you need to store one more value - anger and list of victims
+(both are per-actor data). Also you have decided to not associate followers with the `JDB` database.
 
-We will store all per-actor information in following structure:
+We will store all per-actor information in the following structure:
 ```json
 {
     "mood": 0,
@@ -136,7 +141,10 @@ We will store all per-actor information in following structure:
     "victims": []
 }
 ```
-Here you can see a map that contains 3 key-value associations: mood and angler (both values are zeros initially) and `"victims": []` association (`[]` means empty array).
+Here you can see a map that contains 3 key-value associations: mood and anger (both values are
+zeros initially) and an empty array of victims: `"victims": []`.
+
+Actual code:
 ```lua
 function storeFollowerMood(form follower, float mood)
     -- get follower entry to write into it

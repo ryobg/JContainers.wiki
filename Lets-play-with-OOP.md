@@ -1,4 +1,7 @@
-OOP is a way of thinking in the Object Oriented Way, the way of modelling to represent your code as a set of entities, their behaviour, relations between entities. Though there is no way to create a custom entity in Papyrus, it's still possible to outcome that. It's simpler to show how:
+[OOP](https://en.wikipedia.org/wiki/Object-oriented_programming) is a way of thinking in the
+Object-oriented way, the way of modelling to represent your code as a set of entities, their
+behaviour, relations between entities. Though there is no way to create a custom entity in Papyrus,
+it is still possible to outcome that. It is simpler to show how:
 
 ```Papyrus
 Scriptname Pet Hidden
@@ -63,9 +66,11 @@ int function pet(int jo) global
  return getObj(jo, "pet")
 endfunction
 ```
-The example above is useless due to existence of Aliases, but not as useless in case of other, more abstract entities (like a Color).
-The entities are: Owner, Wolf. Owner owns a Pet:
 
+The example above is useless due to existence of Aliases, but not as useless in case of other, more
+abstract entities (like a Color).
+
+The entities are: Owner, Wolf. Owner owns a Pet:
 ```Papyrus
 int wlf = Wolf.createWithNameAgeColor("Akella", 4, 0x12456)
 int ownr = Owner.create()

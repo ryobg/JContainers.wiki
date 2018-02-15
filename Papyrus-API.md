@@ -1,4 +1,4 @@
-## API overview
+## Overview
 
 JC API is declared by the following:
 
@@ -47,9 +47,9 @@ number of values of any combination of types.
 ## JMap, JFormMap and JIntMap
 
 All of them are **associative** containers (sets of keys and values where each key is associated
-with one **value**). Each key must be unique within a given container. In a `JMap`, a key is a
-string, in a `JFormMap` it is a form (a form is any actor, item, quest, spell - almost everything
-in Skyrim) and in a `JIntMap` the key is, obviously, an integer value.
+with one value). Each key must be unique within a given container. In a `JMap`, a key is a string,
+in a `JFormMap` it is a form (a form is any actor, item, quest, spell - almost everything in Skyrim)
+and in a `JIntMap` the key is, obviously, an integer value.
 
 ```lua
 int map = JMap.object()
@@ -99,7 +99,7 @@ Example of a `JDB` already filled by different users:
 > **Important**
 >
 > Choose your *root key* name carefully to avoid clashes with rest of `JDB` and `JFormDB` root keys
-> used by another users (mod authors).
+> used by other users (mod authors).
 
 More examples:
 ```lua
@@ -136,8 +136,8 @@ float value = JFormDB.getFlt(me, ".yourModFormStorage.valueKey")
 
 A string path must consist of `formStorageName` and `valueKey`.
 
-- `valueKey` is a key used to retrieve a value or create {valueKey, value} association for a form.
-- `formStorageName` is a `JFormMap` containing {formKey, {valueKey, value}} associations. It was
+- `valueKey` is a key used to retrieve a value or create `{valueKey, value}` association for a form.
+- `formStorageName` is a `JFormMap` containing `{formKey, {valueKey, value}}` associations. It was
   added to avoid possible collisions: one mod may occasionally override value written by another mod
   if simple paths without storage name part were allowed. The fact that it is a separate storage
   makes it possible to access that storage, delete it without any risk to delete another mod

@@ -1,4 +1,4 @@
-# Lua
+## Overview
 
 Since version 3.0 of JContainers it embeds support for [Lua](https://www.lua.org).
 Benefits of using Lua:

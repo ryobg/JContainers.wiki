@@ -5,7 +5,7 @@ Benefits of using Lua:
 
 - Any standard Lua library functionality available (bitwise operations, math, string manipulation,
   operating system facilities and etc)
-- seek, sort (beta) `JArray` with user specified predicate
+- seek, sort (in beta) `JArray` with user specified predicate
 - move some cumbersome Papyrus code into more compact Lua (see the `frostfall.uuid ()` function
   example below)
  
@@ -33,8 +33,8 @@ You can invoke any Lua expression with one of the `JValue.evalLuaFlt/Int/Str/For
  JValue.evalLuaInt(obj, "return jc.find(jobject, function(x) return x.theSearchString == 'b' end")
  ```
 
-You can write your own functionality in the _Data/SKSE/Plugins/JCData/lua/<folder>/init.lua_ where
-*<folder>* can be some name. For example in the _Data/SKSE/Plugins/JCData/lua/frostfall/init.lua_
+You can write your own functionality in the _Data/SKSE/Plugins/JCData/lua/FOLDER/init.lua_ where
+*FOLDER* can be some name. For example in the _Data/SKSE/Plugins/JCData/lua/frostfall/init.lua_
 file you can have the following code:
 
  ```lua

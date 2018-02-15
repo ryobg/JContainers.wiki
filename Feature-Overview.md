@@ -1,4 +1,4 @@
-### Default values
+## Default values
 
 First and foremost, the game will not crash no matter what data you pass into JContainer functions.
 The following happens if a function gets called with invalid input (when input cannot be handled
@@ -14,7 +14,7 @@ properly):
   `""`, for functions that return a form the default value is `None`, and for functions that return
   a container the default value is 0.
 
-### Number conversion notes
+## Number conversion notes
 
 Functions that handle numbers (`getFlt`, `solveFlt`, `getInt`, `solveInt`) will convert the numbers
 they handle into their respective types.  For example, `getFlt` will return a float `1.0` if the

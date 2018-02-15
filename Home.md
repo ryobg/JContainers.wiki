@@ -14,7 +14,7 @@ It features:
 - Trees, graphs of data structures - supports combinations of connections between containers.
 - [[Path resolving]] - simplifies an access to nested objects via hierarhical strings (paths).
 - [[Serialization]] - Export or import a whole graph or tree into or from a JSON file.
-- [[Lua (in progress)]] - embedded Lua. You can use it as additional powerful language to script
+- [[Lua]] (in progress) - embedded Lua. You can use it as additional powerful language to script
   expressions.
 - Threadsafe - its safe to modify or read from a container simultaneously from a multiple scripts
   (threads) and the container will still be in a consistent state.

@@ -1,16 +1,17 @@
-## Setting up Environment
+## Setting up
 
 - Install [SKSE](http://skse.silverlock.org/)
 - Install [JContainers](http://github.com/SilverIce/JContainers/releases/latest)
-- [Optional] Install Sublime Text as described in [Creation Kit Wiki](http://www.creationkit.com/Sublime_Text_Setup). You'll got syntax highlighting and autocompletion
 
 ## Motivating Example
 
 Note that this is not complete _Begining->Got-working-mod_ tutorial.
 
-It's known that _racemenu_ command, command that changes PC's race also resets skills to defaults, thus before race change, we'll backup the skills by writing them into a file and will read them back and restore.
+It is known that the _racemenu_ command, command that changes Players race also resets his skills to
+their defaults. Thus before race change, we can backup these skills by writing them into a file and
+later read them back restoring their actual values.
 
-That's how high-level part of a script looks like:
+A high-level part of a script looks like:
 ```lua
 function changeRace(objectreference plr, Race rc)
   backupSkills(plr)
@@ -19,17 +20,19 @@ function changeRace(objectreference plr, Race rc)
 endfunction
 ```
 
-Let's assume we have a file `SkyrimDir/Data/SkillList.json` containing following lines (not going to list all skills, but note that the last element, "illusion", has no coma, always, and not because the coma is invisible):
+Now let assume we have a file `SkyrimDir/Data/SkillList.json` containing following lines (not going
+to list all skills, but note that the last element, "illusion", has no coma, always, and not because
+the coma is invisible - this is JSON syntax rule):
 ```json
-  [
-	  "archery",
-	  "sneak",
-	  "illusion"
-  ]
+[
+    "archery",
+    "sneak",
+    "illusion"
+]
 ```
 
-Function `backupSkills` backups, writes PC's skills into `My Games/Skyrim/JCUser/Utilities/skillbackup.json` file:
-
+The function `backupSkills` writes the Player skills into the `My
+Games/Skyrim/JCUser/Utilities/skillbackup.json` file:
 ```lua
 function backupSkills(objectreference plr)
 	-- read SkillList.json file containing Skyrim skills
@@ -60,17 +63,17 @@ function backupSkills(objectreference plr)
 endfunction
 ```
 
-So, in a result of execution of `backupSkills` we'll got a file at `My Games/Skyrim/JCUser/Utilities/skillbackup.json` containing:
+So, as a result of executing `backupSkills` we will got a file at `My
+Games/Skyrim/JCUser/Utilities/skillbackup.json` containing:
 ```json
-  {
-	  "archery": 30,
-	  "sneak": 25,
-	  "illusion": 30
-  }
+{
+    "archery": 30,
+    "sneak": 25,
+    "illusion": 30
+}
 ```
 
-Restore skills:
-
+A function for restoring the skills:
 ```lua
 function restoreSkills(objectreference plr)
 	-- read the backup file in _My Games/SKyrim/JCUser/Utilities/skillbackup.json_
@@ -88,9 +91,10 @@ function restoreSkills(objectreference plr)
 endfunction
 ```
 
-#### A bit of variation
+### A bit of variation
 
-Example above is redundant a bit. It writes a data into a file and reads it back, while we can simply pass JMap instance containing `{skill: number}` pairs into `restoreSkills` function:
+The example above is redundant a bit. It writes a data into a file and reads it back, while we can
+simply pass `JMap` instance containing `{skill: number}` pairs into the `restoreSkills` function:
 
 ```lua
 function changeRace(objectreference plr, Race rc)
@@ -130,8 +134,8 @@ endfunction
 
 ## Conclusion
 
-The example above shows only the basic usage and does not cover all the features. Where you can go from here:
-
+The example above shows only the basic usage and does not cover all the features. Where you can go
+from here:
 - [[Papyrus API]]
 - [[Feature Overview]]
 - [[Usage Examples]]

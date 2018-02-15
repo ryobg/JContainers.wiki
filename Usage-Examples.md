@@ -23,9 +23,10 @@ endfunction
 ```
 ## Config reading
 
-You wish to have all your mod config values to be stored somewhere (for ex. in `"Data/preset.txt"`
-file) so you could easy adjust them all by editing the file. Or you do not wish to hardcode all
-these values. A JSON formatted file contains following information:
+You wish to have all your mod config values to be stored somewhere (for example in
+`"Data/preset.txt"` file) so you could easy adjust them all by editing the file. Or you do not wish
+to hardcode all these values. A JSON formatted file contains the following information:
+
 ```json
 {
     "classicPreset" : {
@@ -44,9 +45,10 @@ these values. A JSON formatted file contains following information:
     }
 }
 ```
+A root map containing two maps (two standard presets your mod provides) - *classicPreset*
+and *winterHorkerPreset*. 
 
-It contains root map containing two maps - two standard presets your mod provides - *classicPreset*
-and *winterHorkerPreset*. That config file reading may look like:
+Then a config file reading may look like:
 ```lua
 -- let it be .classicPreset or .winterHorkerPreset string
 string currentPreset
@@ -79,8 +81,8 @@ This is a script that smoothly changes Players expression from a one to another.
 script, so there are two states only, a `scale` describes the emotional state, where 0.0 is the
 first emotional state, 1.0 is the second. Anything in between is mix of both states.
 
-It's achieved by modifying model's bone scales. We need configuration data to be imported from a
-file `Data/emotionInterpolation.txt`:
+This is achieved by modifying the model bone scales. The need configuration data is imported from
+a file `Data/emotionInterpolation.txt`:
 ```json
 [
     ["hkPhoneme:f:DialogueFear", 0, -0.33],
@@ -90,8 +92,8 @@ file `Data/emotionInterpolation.txt`:
 ]
 ```
 
-What you see here is one array that contains 4 sub-arrays and each sub-array contains model bone
-name, minimum and maximum scale. Then a script may look like:
+What you see here is one array that contains 4 sub-arrays and each sub-array contains bone name,
+minimum and maximum scales. Then a script may look like:
 ```lua
 -- retrieve scale info
 int getScaleInfo()

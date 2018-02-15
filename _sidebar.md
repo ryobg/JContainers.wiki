@@ -11,4 +11,4 @@
 **Tutorials**
   * [[Getting Started]]
   * [[Usage Examples]]
-  * [[Let's play in OOP]]
+  * [[Lets play with OOP]]

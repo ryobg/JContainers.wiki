@@ -1,5 +1,11 @@
 This note-in-hurry is mostly to keep a track of various tasks related to the JC development.
 
+## Changing JC version
+
+1. Update `appveyor.yml`
+2. Update `src\jcontainers\jcontainers.rc`
+3. Update `src\jcontainers\src\jcontainers_constants.h`
+
 ## Upgrading to new SKSE
 
 A cut-down version of [SKSE](http://skse.silverlock.org/) is located at `dep\skse64\skse64.7z`.
@@ -25,3 +31,4 @@ taken from `dep\skse64\src\skse64\GameTypes.h` and its `StringCache` definition.
 Next is to fix all the version strings used from SKSE. The files to be changed are usually the ones
 which include `skse_version.h` file. There is one in the `API_example` project and one inside the
 main `JContainers` project. Look for `RUNTIME_VERSION_*` used macros.
+

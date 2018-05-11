@@ -1,6 +1,6 @@
 ## Overview
 
-Since version 3.0 of JContainers there is embedded support for [Lua](https://www.lua.org).
+Since version 3.0 of JContainers there is embedded support for [Lua 5.1](https://www.lua.org).
 Benefits of using it:
 
 - Any standard Lua library functionality is available (bitwise operations, math, string
@@ -17,7 +17,7 @@ You can invoke any Lua expression with one of the `JValue.evalLuaFlt/Int/Str/For
 
  ```lua
  float pi = JValue.evalLuaFlt(0, "return math.pi")
- JValue.evalLuaInt(0, "return bit32.bxor(8, 2, 10)") -- returns 8 xor 2 xor 10
+ JValue.evalLuaInt(0, "return bit.bxor(8, 2, 10)") -- returns 8 xor 2 xor 10
  ```
  
  ```lua

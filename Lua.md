@@ -40,7 +40,7 @@ file you can have the following code:
 
  ```lua
  -- frostfall module depends on jc.count function from 'JCData/lua/jc/init.lua'
- local jc = require 'jc'
+ local jc = jrequire 'jc'
  
  local frostfall = {}
  

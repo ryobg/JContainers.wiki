@@ -14,6 +14,9 @@ A cut-down version of [SKSE VR](http://skse.silverlock.org/) is located at `dep\
 Unused files & folders like for previous version of Visual Studio or the SKSE Steam loader are
 ignored. Rest of the text below should be mirrored across SKSE VR and the common SKSE 64.
 
+Compare the old vs the new SKSE filesystem tree.
+Compare the JC overrides vs the new SKSE incoming files.
+
 Good idea is to clear all files from `dep\skse64` and after updating the archive and restoring the
 custom JC content (with `git checkout `dep\skse64`), just run `tools\merge_skse64.bat` again.
 This way all new changes coming from SKSE will be visible right-away and ready to use.

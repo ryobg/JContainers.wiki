@@ -18,7 +18,7 @@ Compare the old vs the new SKSE filesystem tree.
 Compare the JC overrides vs the new SKSE incoming files.
 
 Good idea is to clear all files from `dep\skse64` and after updating the archive and restoring the
-custom JC content (with `git checkout `dep\skse64`), just run `tools\merge_skse64.bat` again.
+custom JC content (with `git checkout dep\skse64`), just run `tools\merge_skse64.bat` again.
 This way all new changes coming from SKSE will be visible right-away and ready to use.
 
 Few files, like the Studio project files were adapted to fit into JC, but most important changes
